@@ -83,8 +83,8 @@ hl.config({
 
         blur = {
             enabled           = true,
-            size              = 6,
-            passes            = 3,
+            size              = 3,
+            passes            = 1,
             new_optimizations = true,
             ignore_opacity    = true,
             xray              = false,
@@ -103,10 +103,10 @@ hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1}
 hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}  } })
 
 hl.animation({ leaf = "global",        enabled = true, speed = 10,   bezier = "default" })
-hl.animation({ leaf = "border",        enabled = true, speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true, speed = 4.79, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4.1,  bezier = "easeOutQuint", style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true, speed = 1.49, bezier = "linear",       style = "popin 87%" })
+hl.animation({ leaf = "border",        enabled = false, speed = 5.39, bezier = "easeOutQuint" })
+hl.animation({ leaf = "windows",       enabled = true, speed = 2.5, bezier = "easeOutQuint" })
+hl.animation({ leaf = "windowsIn",     enabled = true, speed = 2,  bezier = "easeOutQuint", style = "popin 87%" })
+hl.animation({ leaf = "windowsOut",    enabled = true, speed = 1.2, bezier = "linear",       style = "popin 87%" })
 hl.animation({ leaf = "fadeIn",        enabled = true, speed = 1.73, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeOut",       enabled = true, speed = 1.46, bezier = "almostLinear" })
 hl.animation({ leaf = "fade",          enabled = true, speed = 3.03, bezier = "quick" })
@@ -255,3 +255,50 @@ hl.window_rule({
     },
     no_focus = true,
 })
+
+-- Keep the desktop defaults on machines without the MSI AC adapter.
+local function onBattery()
+    local adapter = io.open("/sys/class/power_supply/ADP1/online", "r")
+    if not adapter then return nil end
+    local online = adapter:read("*l")
+    adapter:close()
+    return online == "0"
+end
+
+local battery = onBattery()
+if battery ~= nil then
+    local terminalRule = hl.window_rule({
+        name = "opaque-terminal-on-battery",
+        match = { class = "^(Alacritty|alacritty)$" },
+        opaque = true,
+        enabled = battery,
+    })
+
+    local function applyPowerMode()
+        hl.config({
+            decoration = {
+                blur = { enabled = not battery },
+                shadow = { enabled = not battery },
+            },
+        })
+    end
+
+    applyPowerMode()
+    function refreshPowerMode()
+        local current = onBattery()
+        if current ~= nil and current ~= battery then
+            battery = current
+            terminalRule:set_enabled(battery)
+            applyPowerMode()
+        end
+    end
+
+    hl.on("hyprland.start", function()
+        hl.exec_cmd([[udevadm monitor --udev --subsystem-match=power_supply |
+            while read -r event; do
+                case "$event" in
+                    UDEV*) hyprctl eval 'refreshPowerMode()' || break ;;
+                esac
+            done]])
+    end)
+end

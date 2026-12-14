@@ -7,3 +7,10 @@ lazy-lock.json
 
 # Downloaded by ya pkg install
 /config/yazi/flavors/
+
+# Private settings and credentials
+.bashrc.local
+.env
+.env.*
+*.pem
+*.key
