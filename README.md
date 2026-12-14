@@ -2,18 +2,11 @@
 
 My keyboard-driven Arch Linux desktop runs Hyprland on Wayland. I start it from a TTY, use Alacritty and Yazi for most file work, and dictate into the focused window with a local Whisper model. The desktop uses the Dracula palette and JetBrainsMono Nerd Font.
 
-![Illustrated shortcut guide showing Alacritty and Yazi tiled side by side in Hyprland](docs/media/shortcuts.png)
-
-<details>
-<summary>Watch the workspace shortcuts in action · 10 seconds</summary>
-
-![Animated illustration showing a terminal opening, Yazi tiling beside it, and Yazi moving to workspace 2](docs/media/workspaces.gif)
-
-[Open the MP4](docs/media/workspaces.mp4)
-
-</details>
+![Hyprland tiling six terminal windows beneath Waybar, with the upper-right terminal focused](docs/media/screenshot.png)
 
 ## Try the workflow
+
+![Illustrated shortcut guide showing Alacritty and Yazi tiled side by side in Hyprland](docs/media/shortcuts.png)
 
 Start on workspace 1. Press **Super + T** to open a terminal, then **Super + Shift + E** to tile Yazi beside it. With Yazi focused, press **Super + Shift + 2** to send it to workspace 2. **Super + 2** takes you there. Use **Super + 1** to return to the terminal.
 
