@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+<action>
+	<icon>utilities-terminal</icon>
+	<name>Abrir terminal aquí</name>
+	<submenu></submenu>
+	<unique-id>1759777841343085-1</unique-id>
+	<command>alacritty --working-directory %f</command>
+	<description>Abre Alacritty en esta carpeta</description>
+	<range></range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+</action>
+<action>
+	<icon>system-file-manager</icon>
+	<name>Abrir en yazi aquí</name>
+	<submenu></submenu>
+	<unique-id>1762728000000000-2</unique-id>
+	<command>alacritty --working-directory %f -e yazi %f</command>
+	<description>Abre yazi en esta carpeta</description>
+	<range></range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+</action>
+</actions>

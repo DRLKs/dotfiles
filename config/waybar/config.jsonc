@@ -33,6 +33,8 @@
 
   "cpu": {
     "format": "󰻠 {usage}%",
+    "format-warning": "<span color='#f1fa8c'>󰻠</span> {usage}%",
+    "format-critical": "<span color='#ff5555'>󰻠</span> {usage}%",
     "interval": 5,
     "states": {
       "warning": 70,
@@ -42,6 +44,9 @@
 
   "temperature": {
     "format": "󰔏 {temperatureC}°C",
+    "format-warning": "<span color='#f1fa8c'>󰔏</span> {temperatureC}°C",
+    "format-critical": "<span color='#ff5555'>󰔏</span> {temperatureC}°C",
+    "warning-threshold": 65,
     "critical-threshold": 75,
     "interval": 5
   },

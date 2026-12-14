@@ -73,8 +73,21 @@ PACMAN_PKGS=(
     hyprlock
     hypridle
 
-    # File manager
+    # File manager (Thunar GUI + yazi TUI)
     thunar
+    tumbler
+    ffmpegthumbnailer
+    yazi
+    fd
+    fzf
+    zoxide
+    7zip
+    chafa
+    imagemagick
+    poppler
+
+    # Icons
+    papirus-icon-theme
 
     # Browser
     firefox
@@ -122,6 +135,7 @@ PACMAN_PKGS=(
 AUR_PKGS=(
     hyprshot
     spotify
+    dracula-gtk-theme
 )
 
 # ============================================================
@@ -221,6 +235,10 @@ setup_symlinks() {
     link_config "$DOTFILES_DIR/config/fuzzel" "$CONFIG_DIR/fuzzel"
     link_config "$DOTFILES_DIR/config/mako" "$CONFIG_DIR/mako"
     link_config "$DOTFILES_DIR/config/nvim" "$CONFIG_DIR/nvim"
+    link_config "$DOTFILES_DIR/config/yazi" "$CONFIG_DIR/yazi"
+    link_config "$DOTFILES_DIR/config/gtk-3.0/settings.ini" "$CONFIG_DIR/gtk-3.0/settings.ini"
+    link_config "$DOTFILES_DIR/config/gtk-4.0/settings.ini" "$CONFIG_DIR/gtk-4.0/settings.ini"
+    link_config "$DOTFILES_DIR/config/Thunar/uca.xml" "$CONFIG_DIR/Thunar/uca.xml"
     link_config "$DOTFILES_DIR/.bashrc" "$HOME/.bashrc"
     link_config "$DOTFILES_DIR/bin/dictar" "$HOME/.local/bin/dictar"
 
@@ -261,6 +279,7 @@ main() {
     install_yay
     install_aur_packages
     setup_symlinks
+    ya pkg install
     enable_services
 
     echo ""

@@ -45,14 +45,11 @@ window#waybar {
   font-weight: bold;
 }
 
-/* CPU/Temp states */
-#cpu.warning {
-  color: #ffb86c;
-}
-
-#cpu.critical,
-#temperature.critical {
-  color: #ff5555;
+/* The Dracula GTK theme gives any .warning/.critical widget an orange
+   background; neutralize it so states only change colors set here. */
+window#waybar .warning,
+window#waybar .critical {
+  background: transparent;
 }
 
 /* Battery states */

@@ -20,6 +20,7 @@ hl.monitor({
 
 local terminal    = "alacritty"
 local fileManager = "thunar"
+local tuiFileManager = terminal .. " -e yazi"
 local menu        = "fuzzel"
 
 
@@ -174,6 +175,7 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + T",     hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + W",     hl.dsp.window.close())
 hl.bind(mainMod .. " + E",     hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(tuiFileManager))
 hl.bind(mainMod .. " + V",     hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P",     hl.dsp.window.pseudo())
